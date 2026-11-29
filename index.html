@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiq TVET ICT – Hardware & Networking</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b3fa8">
+<style>
+:root{--bg:#fff;--card:#f2f3f8;--tx:#1b1b22;--mu:#666;--ac:#6d4fd8}
+[data-t=dark]{--bg:#121212;--card:#232323;--tx:#fff;--mu:#aaa;--ac:#b388ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #8884}
+header b{color:var(--ac);font-size:22px}button{background:var(--card);color:var(--tx);border:1px solid #8884;border-radius:8px;padding:8px 12px;font-size:14px}
+main{padding:18px;max-width:700px;margin:auto}h1{margin:0;font-size:24px}h2{margin:4px 0;font-size:16px;font-weight:600}p{color:var(--mu);margin:2px 0 14px}
+.c{display:block;background:var(--card);border-radius:14px;padding:18px;margin:12px 0;color:var(--tx);text-decoration:none;cursor:pointer}
+.c b{font-size:18px}.c span{display:block;color:var(--mu);margin-top:4px;font-size:14px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #8884;background:var(--card);color:var(--tx);font-size:16px;margin-bottom:6px}
+.back{margin-bottom:10px}
+footer:empty{display:none}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:24px 18px 32px;border-top:1px solid #8884;max-width:700px;margin:24px auto 0}
+</style></head><body>
+<header><b>FTC ICT</b><button id="th">🌙 Dark Mode</button></header>
+<main id="m"></main>
+<footer id="ft"></footer>
+<script src="catalog.js"></script>
+<script>
+const m=document.getElementById("m"),ft=document.getElementById("ft");
+const head='<h1>Fiq TVET College</h1><h2>ICT Department</h2><p>Hardware and Networking</p>';
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const card=(t,h,sub)=>`<a class="c" href="${h}"><b>${esc(t)}</b>${sub?`<span>${sub}</span>`:""}</a>`;
+function all(){return Object.values(D).flatMap(o=>Object.values(o).flat()).concat([OS]).concat(HX)}
+function home(){ft.innerHTML='<b>Prepared by Ashenafi Animaw Adamu</b>';m.innerHTML=head+'<input id="q" placeholder="🔍 Search"><div id="r"></div><div id="l">'+
+ card("Occupational Standard",OS[1],"Level I – V")+
+ `<a class="c" onclick="hx()"><b>Holistic Exam (Sample)</b><span>${HX.length} files</span></a>`+
+ Object.keys(D).map(l=>`<a class="c" onclick="lv('${l}')"><b>${l}</b><span>${Object.keys(D[l]).join(" · ")}</span></a>`).join("")+'</div>';
+ const q=document.getElementById("q"),r=document.getElementById("r"),l=document.getElementById("l");
+ q.oninput=()=>{const s=q.value.toLowerCase();l.style.display=s?"none":"";r.innerHTML=s?all().filter(x=>x[0].toLowerCase().includes(s)).map(x=>card(x[0],x[1],"Open PDF")).join("")||"<p>No results</p>":""}}
+function hx(){ft.innerHTML='';m.innerHTML=`<button class="back" onclick="home()">← Back</button><h1>Holistic Exam (Sample)</h1>`+HX.map(x=>card(x[0],x[1],"Open PDF")).join("")}
+function lv(l){ft.innerHTML='';m.innerHTML=`<button class="back" onclick="home()">← Back</button><h1>${l}</h1>`+
+ Object.entries(D[l]).map(([t,a])=>`<h2 style="margin-top:18px">${t}</h2>`+a.map(x=>card(x[0],x[1],"Open PDF")).join("")).join("")}
+const th=document.getElementById("th");th.onclick=()=>{const d=document.documentElement.dataset.t==="dark";document.documentElement.dataset.t=d?"":"dark";th.textContent=d?"🌙 Dark Mode":"☀️ Light Mode"};
+home();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
