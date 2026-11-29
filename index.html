@@ -1,42 +1,54 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fiq TVET ICT – Hardware & Networking</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b3fa8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fiq TVET College – ICT Department</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b3d91">
 <style>
-:root{--bg:#fff;--card:#f2f3f8;--tx:#1b1b22;--mu:#666;--ac:#6d4fd8}
-[data-t=dark]{--bg:#121212;--card:#232323;--tx:#fff;--mu:#aaa;--ac:#b388ff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #8884}
-header b{color:var(--ac);font-size:22px}button{background:var(--card);color:var(--tx);border:1px solid #8884;border-radius:8px;padding:8px 12px;font-size:14px}
-main{padding:18px;max-width:700px;margin:auto}h1{margin:0;font-size:24px}h2{margin:4px 0;font-size:16px;font-weight:600}p{color:var(--mu);margin:2px 0 14px}
-.c{display:block;background:var(--card);border-radius:14px;padding:18px;margin:12px 0;color:var(--tx);text-decoration:none;cursor:pointer}
-.c b{font-size:18px}.c span{display:block;color:var(--mu);margin-top:4px;font-size:14px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #8884;background:var(--card);color:var(--tx);font-size:16px;margin-bottom:6px}
-.back{margin-bottom:10px}
-footer:empty{display:none}
-footer{text-align:center;color:var(--mu);font-size:13px;padding:24px 18px 32px;border-top:1px solid #8884;max-width:700px;margin:24px auto 0}
+:root{--bg:#f3f5fb;--card:#fff;--tx:#14213d;--mu:#667085;--sh:0 4px 14px rgba(20,33,61,.10)}
+[data-t=dark]{--bg:#0e1117;--card:#1a1f2b;--tx:#f4f6fb;--mu:#9aa4b5;--sh:0 4px 14px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.hero{position:relative;min-height:270px;background:linear-gradient(180deg,rgba(7,22,64,.55),rgba(7,22,64,.88)),url(hero.jpg) center/cover;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 26px;border-radius:0 0 28px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:.5px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:6px 12px;border-radius:20px;font-size:14px}
+#th{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:14px}
+h1{margin:18px 0 2px;font-size:34px;line-height:1.05;font-weight:900;background:linear-gradient(90deg,#ffd54a,#ff9d3d 55%,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.hero h2{margin:0;font-size:17px;font-weight:700;color:#fff}.hero p{margin:4px 0 0;color:#cfe0ff;font-size:14px}
+main{padding:18px;max-width:720px;margin:auto}
+input{width:100%;padding:14px 16px;border-radius:14px;border:0;background:var(--card);color:var(--tx);font-size:16px;box-shadow:var(--sh);margin:-34px 0 14px;position:relative}
+.c{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px;margin:12px 0;color:var(--tx);text-decoration:none;box-shadow:var(--sh);cursor:pointer}
+.ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:#fff;background:var(--a)}
+.c b{display:block;font-size:17px}.c small{display:block;color:var(--mu);margin-top:3px;font-size:13px}.c .ar{margin-left:auto;color:var(--mu);font-size:22px}
+.sec{margin:22px 4px 4px;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mu)}
+.back{border:0;background:var(--card);color:var(--tx);box-shadow:var(--sh);border-radius:12px;padding:9px 14px;font-size:15px;margin:2px 0 4px}
+.lh{border-radius:20px;padding:20px;color:#fff;background:linear-gradient(135deg,var(--a),#0b1d4d);margin:8px 0;box-shadow:var(--sh)}.lh h3{margin:0;font-size:26px}.lh span{opacity:.85;font-size:14px}
+.pdf{background:linear-gradient(135deg,#ff6b6b,#e03131);font-size:13px}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:22px 18px 34px}footer:empty{display:none}footer b{color:var(--tx)}
 </style></head><body>
-<header><b>FTC ICT</b><button id="th">🌙 Dark Mode</button></header>
-<main id="m"></main>
-<footer id="ft"></footer>
+<header class="hero"><div class="top"><span class="logo">FTC ICT</span><button id="th">🌙 Dark</button></div>
+<div><h1>Fiq TVET College</h1><h2>ICT Department</h2><p>Hardware and Networking Service</p></div></header>
+<main id="m"></main><footer id="ft"></footer>
 <script src="catalog.js"></script>
 <script>
 const m=document.getElementById("m"),ft=document.getElementById("ft");
-const head='<h1>Fiq TVET College</h1><h2>ICT Department</h2><p>Hardware and Networking</p>';
+const COL={"Level I":"#16a34a","Level II":"#2563eb","Level III":"#7c3aed","Level IV":"#ea580c"},RN={"Level I":"I","Level II":"II","Level III":"III","Level IV":"IV"};
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const card=(t,h,sub)=>`<a class="c" href="${h}"><b>${esc(t)}</b>${sub?`<span>${sub}</span>`:""}</a>`;
+const card=(t,h,sub,ic,a)=>`<a class="c" href="${h}" style="--a:${a||"#e03131"}"><span class="ic ${a?"":"pdf"}">${ic||"PDF"}</span><span><b>${esc(t)}</b>${sub?`<small>${sub}</small>`:""}</span><span class="ar">›</span></a>`;
+const cnt=o=>Object.values(o).reduce((n,a)=>n+a.length,0);
 function all(){return Object.values(D).flatMap(o=>Object.values(o).flat()).concat([OS]).concat(HX)}
-function home(){ft.innerHTML='<b>Prepared by Ashenafi Animaw Adamu</b>';m.innerHTML=head+'<input id="q" placeholder="🔍 Search"><div id="r"></div><div id="l">'+
- card("Occupational Standard",OS[1],"Level I – V")+
- `<a class="c" onclick="hx()"><b>Holistic Exam (Sample)</b><span>${HX.length} files</span></a>`+
- Object.keys(D).map(l=>`<a class="c" onclick="lv('${l}')"><b>${l}</b><span>${Object.keys(D[l]).join(" · ")}</span></a>`).join("")+'</div>';
+function home(){ft.innerHTML='<b>Prepared by Ashenafi Animaw Adamu</b>';
+ m.innerHTML='<input id="q" placeholder="🔍  Search modules, curriculum…"><div id="r"></div><div id="l">'+
+ `<div class="sec">Standards &amp; Exams</div>`+
+ card("Occupational Standard",OS[1],"Level I – V","OS","#0891b2")+
+ `<a class="c" onclick="hx()" style="--a:#db2777"><span class="ic">📝</span><span><b>Holistic Exam (Sample)</b><small>${HX.length} files</small></span><span class="ar">›</span></a>`+
+ `<div class="sec">Training Levels</div>`+
+ Object.keys(D).map(l=>`<a class="c" onclick="lv('${l}')" style="--a:${COL[l]||"#0b3d91"}"><span class="ic">${RN[l]||"•"}</span><span><b>${l}</b><small>${cnt(D[l])} files · ${Object.keys(D[l]).join(" · ")}</small></span><span class="ar">›</span></a>`).join("")+'</div>';
  const q=document.getElementById("q"),r=document.getElementById("r"),l=document.getElementById("l");
- q.oninput=()=>{const s=q.value.toLowerCase();l.style.display=s?"none":"";r.innerHTML=s?all().filter(x=>x[0].toLowerCase().includes(s)).map(x=>card(x[0],x[1],"Open PDF")).join("")||"<p>No results</p>":""}}
-function hx(){ft.innerHTML='';m.innerHTML=`<button class="back" onclick="home()">← Back</button><h1>Holistic Exam (Sample)</h1>`+HX.map(x=>card(x[0],x[1],"Open PDF")).join("")}
-function lv(l){ft.innerHTML='';m.innerHTML=`<button class="back" onclick="home()">← Back</button><h1>${l}</h1>`+
- Object.entries(D[l]).map(([t,a])=>`<h2 style="margin-top:18px">${t}</h2>`+a.map(x=>card(x[0],x[1],"Open PDF")).join("")).join("")}
-const th=document.getElementById("th");th.onclick=()=>{const d=document.documentElement.dataset.t==="dark";document.documentElement.dataset.t=d?"":"dark";th.textContent=d?"🌙 Dark Mode":"☀️ Light Mode"};
+ q.oninput=()=>{const s=q.value.toLowerCase();l.style.display=s?"none":"";r.innerHTML=s?all().filter(x=>x[0].toLowerCase().includes(s)).map(x=>card(x[0],x[1],"Open PDF")).join("")||"<p style='color:var(--mu)'>No results</p>":""};window.scrollTo(0,0)}
+function hx(){ft.innerHTML='';m.innerHTML=`<button class="back" onclick="home()">← Back</button><div class="lh" style="--a:#db2777"><h3>Holistic Exam</h3><span>Sample questions</span></div>`+HX.map(x=>card(x[0],x[1],"Open PDF")).join("");window.scrollTo(0,0)}
+function lv(l){ft.innerHTML='';m.innerHTML=`<button class="back" onclick="home()">← Back</button><div class="lh" style="--a:${COL[l]||"#0b3d91"}"><h3>${l}</h3><span>Hardware and Networking Service</span></div>`+
+ Object.entries(D[l]).map(([t,a])=>`<div class="sec">${t} · ${a.length}</div>`+a.map(x=>card(x[0],x[1],"Open PDF")).join("")).join("");window.scrollTo(0,0)}
+const th=document.getElementById("th");th.onclick=()=>{const d=document.documentElement.dataset.t==="dark";document.documentElement.dataset.t=d?"":"dark";th.textContent=d?"🌙 Dark":"☀️ Light"};
 home();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
