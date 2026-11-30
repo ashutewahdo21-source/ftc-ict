@@ -41,11 +41,10 @@ const cnt=o=>Object.values(o).reduce((n,a)=>n+a.length,0);
 function all(){return Object.values(D).flatMap(o=>Object.values(o).flat()).concat([OS]).concat(HX)}
 function home(){ft.innerHTML='<b>Prepared by Ashenafi Animaw Adamu</b>';
  m.innerHTML='<input id="q" placeholder="🔍  Search modules, curriculum…"><div id="r"></div><div id="l">'+
- `<div class="sec">Standards &amp; Exams</div>`+
+ `<div class="sec">Standards</div>`+
  card("Occupational Standard",OS[1],"Level I – V",null,"#0891b2")+
- `<a class="c" onclick="hx()" style="--a:#db2777"><span class="th">${art("Holistic")}</span><span><b>Holistic Exam (Sample)</b><small>${HX.length} files</small></span><span class="ar">›</span></a>`+
  `<div class="sec">Training Levels</div>`+
- Object.keys(D).map(l=>`<a class="c" onclick="lv('${l}')" style="--a:${COL[l]||"#0b3d91"}"><span class="ic">${RN[l]||"•"}</span><span><b>${l}</b><small>${cnt(D[l])} files · ${Object.keys(D[l]).join(" · ")}</small></span><span class="ar">›</span></a>`).join("")+'</div>';
+ Object.keys(D).map(l=>`<a class="c" onclick="lv('${l}')" style="--a:${COL[l]||"#0b3d91"}"><span class="ic">${RN[l]||"•"}</span><span><b>${l}</b><small>${cnt(D[l])} files · ${Object.keys(D[l]).join(" · ")}</small></span><span class="ar">›</span></a>`).join("")+`<div class="sec">Exams</div>`+`<a class="c" onclick="hx()" style="--a:#db2777"><span class="th">${art("Holistic")}</span><span><b>Holistic Exam (Sample)</b><small>${HX.length} files</small></span><span class="ar">›</span></a>`+'</div>';
  const q=document.getElementById("q"),r=document.getElementById("r"),l=document.getElementById("l");
  q.oninput=()=>{const s=q.value.toLowerCase();l.style.display=s?"none":"";r.innerHTML=s?all().filter(x=>x[0].toLowerCase().includes(s)).map(x=>card(x[0],x[1],"Open PDF")).join("")||"<p style='color:var(--mu)'>No results</p>":""};window.scrollTo(0,0)}
 function hx(){ft.innerHTML='';m.innerHTML=`<button class="back" onclick="home()">← Back</button><div class="lh" style="--a:#db2777"><h3>Holistic Exam</h3><span>Sample questions</span></div>`+HX.map(x=>card(x[0],x[1],"Open PDF",null,"#db2777")).join("");window.scrollTo(0,0)}
