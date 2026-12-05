@@ -48,3 +48,6 @@ const PICK=[[/curriculum/i,"book"],[/occupational standard/i,"cert"],[/holistic/
 [/database/i,"db"],[/muda/i,"muda"],[/client support|help desk/i,"support"],[/updating and documenting|technical documentation/i,"docs"],[/topology/i,"topo"],
 [/server/i,"server"],[/protocol/i,"proto"],[/security/i,"secnet"],[/wireless/i,"wifi"],[/network systems administration/i,"switch"],[/maintenance strategy/i,"cal"],[/user training/i,"train"]];
 function art(t){const k=(PICK.find(p=>p[0].test(t))||[0,"book"])[1];return `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">${S[k]()}</svg>`}
+
+const LK={"Level I":"periph","Level II":"chip","Level III":"server","Level IV":"cloud"};
+function artK(k){return `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">${S[k]()}</svg>`}

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FTC ICT</title><meta name="theme-color" content="#0b3d91">
+<style>
+html,body{margin:0;background:#3b4150;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+header{position:sticky;top:0;z-index:5;background:#0b3d91;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+button,a.b{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 13px;font-size:17px;text-decoration:none;line-height:1}
+.t{flex:1;min-width:0}.t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t small{opacity:.8;font-size:12px}
+#doc{padding:6px 0 40px;overflow-x:auto}
+.pg{margin:8px auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.pg canvas{display:block}
+#msg{text-align:center;padding:50px 20px;opacity:.9}
+</style></head><body>
+<header><button id="bk">←</button><div class="t"><b id="tt">FTC ICT</b><small id="pi">Loading…</small></div><button id="zo">−</button><button id="zi">+</button><a class="b" id="dl">⬇</a></header>
+<div id="doc"><div id="msg">Loading…</div></div>
+<script>/*safety*/setTimeout(function(){var m=document.getElementById("msg");if(m&&/Loading|furayaa/.test(m.textContent)){var f=new URLSearchParams(location.search).get("f")||"";m.innerHTML="Taking too long to open this file here.<br><br><a class=\"b\" href=\""+f+"\">Open directly</a>"}},15000);</script>
+<script src="lang.js"></script>
+<script type="module">
+import * as pdfjsLib from './pdf.min.js';
+pdfjsLib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.js';
+const q=new URLSearchParams(location.search),f=q.get('f')||'',t=q.get('t')||'PDF';
+const $=id=>document.getElementById(id);
+$('tt').textContent=tt(t);$('pi').textContent=tr('loading');$('msg').textContent=tr('loading');$('dl').href=f;$('dl').setAttribute('download',f.split('/').pop());
+$('bk').onclick=()=>{history.length>1?history.back():location.href='index.html'};
+let pdf,pages=[],zoom=1,raf=0;const doc=$('doc');
+const W=()=>Math.min(doc.clientWidth,900)*zoom;
+function clear(p){if(p.done){const c=p.el.firstChild;if(c){c.width=c.height=0;c.remove()}p.done=false}}
+async function render(p){
+ if(p.busy||p.done)return;p.busy=true;
+ try{const pg=await pdf.getPage(p.n),v1=pg.getViewport({scale:1}),w=W(),dpr=Math.min(window.devicePixelRatio||1,2),v=pg.getViewport({scale:w/v1.width*dpr});
+  const c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);
+  const h=Math.round(w*v1.height/v1.width);c.style.width=w+'px';c.style.height=h+'px';p.ratio=v1.height/v1.width;p.el.style.height=h+'px';
+  await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+  if(p.near&&Math.abs(W()-w)<1){p.el.appendChild(c);p.done=true}else{c.width=c.height=0}
+ }catch(e){console.error(e)}
+ p.busy=false;if(!p.done&&p.near)update();
+}
+function update(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+ const H=innerHeight;let best=1,bd=1e9;
+ for(const p of pages){const r=p.el.getBoundingClientRect();p.near=r.bottom>-H*1.2&&r.top<H*2.2;
+  if(p.near)render(p);else clear(p);
+  const d=Math.abs(r.top+r.height/2-H/2);if(d<bd){bd=d;best=p.n}}
+ $('pi').textContent=best+' / '+pages.length;})}
+function layout(){const w=W();for(const p of pages){p.el.style.width=w+'px';p.el.style.height=Math.round(w*p.ratio)+'px';clear(p)}update()}
+(async()=>{try{
+ const r=await fetch(f);if(!r.ok)throw new Error('fetch');
+ const buf=await r.arrayBuffer();pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;
+ const v=(await pdf.getPage(1)).getViewport({scale:1}),ratio=v.height/v.width;doc.innerHTML='';
+ for(let i=1;i<=pdf.numPages;i++){const el=document.createElement('div');el.className='pg';doc.appendChild(el);pages.push({n:i,el,ratio,done:false,busy:false,near:false})}
+ layout();
+}catch(e){console.error(e);doc.innerHTML='<div id="msg">Could not open this file here.<br><br><a class="b" href="'+f+'">'+tr('direct')+'</a></div>';$('pi').textContent=''}})();
+addEventListener('scroll',update,{passive:true});addEventListener('resize',layout);
+$('zi').onclick=()=>{zoom=Math.min(3,zoom+.25);layout()};$('zo').onclick=()=>{zoom=Math.max(.75,zoom-.25);layout()};
+</script></body></html>
