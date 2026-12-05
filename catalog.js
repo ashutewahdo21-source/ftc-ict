@@ -170,5 +170,5 @@ const D={
  }
 };
 const OS=["Occupational Standard (Level I–V)","Pack1_General_Holistic_Level1/files/General/HNS_New_OS_2021_Adama.pdf"];
-const HX=[["Holistic COC Theory Exam – Level I–V (Sample)","Pack1_General_Holistic_Level1/files/Holistic/Holistic_COC_HNS_Level_I-V_Theory.pdf"],
-["HNS Level V COC Holistic Theory Exam 2025 (Sample)","Pack1_General_Holistic_Level1/files/Holistic/HNS_L5_COC_HOLISTIC_THEORY_EXAM_2025.pdf"]];
+const HX=[["Holistic COC Theory Exam 1 – Level I–V (With Answers)","Holistic_Exam_1_With_Answers.pdf"],
+["Holistic COC Theory Exam 2 – Level I–V (With Answers)","Holistic_Exam_2_With_Answers.pdf"]];
